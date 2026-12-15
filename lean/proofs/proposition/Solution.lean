@@ -77,7 +77,7 @@ theorem max_exists (N : ℕ) : ∃ m, Erdos302.IsMaxNoTripleCard N m := by
   intro a ha
   exact absurd ha (Finset.notMem_empty a)
 
-theorem wishpool_solution : ¬ wishpool_target_prop := by
+theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro H
   choose f hf using max_exists
   have h1 := (H f hf).comp (Filter.tendsto_id.const_mul_atTop' (by norm_num : 0 < 8))
