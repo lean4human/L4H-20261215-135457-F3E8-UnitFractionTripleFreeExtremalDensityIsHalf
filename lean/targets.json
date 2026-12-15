@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "13217719fe95f38967eb924e41087792224f290686d98094dd612e79a850d4b4",
-      "source": {
-        "revision": "acaeab662fce0e98ad0569b7136a34a6de5d78aa",
-        "path": "README.md",
-        "sha256": "d7dc985e1765d293f9b2f449dd6a7693eeda1476159b10043b28b31c5d24c741",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Erdős and Graham, Unit Fractions, printed page 37 (1980), first paragraph, historical density question. Bloom’s Erdős Problems index, problem 302, final question, supplies the precise half-density target and pairwise distinct denominators.",
-        "prior_credit": "Stijn Cambie’s five-eighths construction answers the half-density question in the negative. Dmitry Khanukov uses Donald Della Pietra’s structured construction for problem 301 to prove an eventual lower bound strictly above five eighths. Wouter van Doorn gave an earlier upper bound. Khanukov’s later preliminary preprint improves the upper bound using K. Kitamura’s smooth-block recurrence and computer-checked finite certificates. The general extremal density remains open."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $N$, let $f(N)$ be the maximum cardinality of a set $A\\subseteq\\{1,\\ldots,N\\}$ with no pairwise distinct $a,b,c\\in A$ satisfying\n$$\n\\frac{1}{a}=\\frac{1}{b}+\\frac{1}{c}.\n$$\nIs $f(N)=(\\tfrac12+o(1))N$ as $N\\to\\infty$? Equivalently, does $f(N)/N$ tend to $\\tfrac12$?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什问题 302 中无单位分数三元解集合的半密度问题",
           "value": "该命题要求全部可行集合的最大基数满足一个具体的极限。若能构造一族可行集合，使其密度最终比二分之一大一个固定常数，即可否证。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "N=0 的候选区间为空。N=1,2 时整个区间可行。自然数 atTop 忽略 N=0 的单点。",
+        "correspondence": {
+          "conclusion": "wishpool_target_prop 表述对任何满足最大值规格的 f，实数比值 f(N)/N 趋于二分之一。Cambie 构造给出否定答案。",
+          "correspondence": "中英冻结稿的区间、极值、互异条件、等式和极限逐条对应 Target.lean。自然数 atTop 的最终性使其等价于沿正整数的极限。",
+          "definitions": "以同一区间中的 Finset 为候选，排除互异分母的有理倒数等式，再以 IsGreatest 刻画可达到的最大基数。",
+          "hypotheses": "候选集合的分母来自自然数闭区间 1 至 N，限定为同一集合内的两两互异元素。极限对应正整数趋于无穷。",
+          "reviewer": "site-review-qdQu7Op97oXrS1QWiHEEJKPnDOvDnP-ydTaOpZl5V2U",
+          "scope": "审核覆盖 E302 的半密度真假子问及同一现代索引快照内的答复。E302 的一般极值估计仍是一个开放问题。",
+          "source_statement": "Bloom 索引 E302 固定 HTML 第 401 行定义互异分母禁式下的最大基数并提问半密度。第 421 行记录 Stijn Cambie 的构造和至少八分之五的渐近下界。"
+        },
+        "dependencies": "Lean 文件导入 Mathlib，使用 Finset、IsGreatest、Filter 和 Topology。定义改编署名对应固定 Formal Conjectures 版本。Cambie 的构造提供来源中的实际否证。",
+        "domains": "N、分母和基数用自然数，分母来自正整数区间。等式在有理数中解释，比值和极限在实数中解释。",
+        "evidence": {
+          "audit_sha256": "b46cc65c534db5685a60ecf1243f67abdc786327b166989e245f550483ae74b2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4eda23c6ea8adf784f55cf19c12054f87bd2675f0f4092fdcd4d1d9351656345"
+        },
+        "nonvacuity": "有限区间的可行子集含空集且组成有限族，故 f(N) 唯一存在。N≥6 时 (2,3,6) 使全区间违反禁式。",
+        "preparer": "site-publication-acaeab662fce0e98ad0569b7136a34a6de5d78aa",
+        "reviewer": "site-review-qdQu7Op97oXrS1QWiHEEJKPnDOvDnP-ydTaOpZl5V2U",
+        "source_sha256": "d7dc985e1765d293f9b2f449dd6a7693eeda1476159b10043b28b31c5d24c741",
+        "target_digest": "13217719fe95f38967eb924e41087792224f290686d98094dd612e79a850d4b4"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Erdős and Graham, Unit Fractions, printed page 37 (1980), first paragraph, historical density question. Bloom’s Erdős Problems index, problem 302, final question, supplies the precise half-density target and pairwise distinct denominators.",
+        "path": "README.md",
+        "prior_credit": "Stijn Cambie’s five-eighths construction answers the half-density question in the negative. Dmitry Khanukov uses Donald Della Pietra’s structured construction for problem 301 to prove an eventual lower bound strictly above five eighths. Wouter van Doorn gave an earlier upper bound. Khanukov’s later preliminary preprint improves the upper bound using K. Kitamura’s smooth-block recurrence and computer-checked finite certificates. The general extremal density remains open.",
+        "revision": "acaeab662fce0e98ad0569b7136a34a6de5d78aa",
+        "sha256": "d7dc985e1765d293f9b2f449dd6a7693eeda1476159b10043b28b31c5d24c741"
+      },
+      "state": "ready",
+      "target_digest": "13217719fe95f38967eb924e41087792224f290686d98094dd612e79a850d4b4"
     }
   }
 }

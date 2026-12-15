@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $N$, let $f(N)$ be the maximum cardinality of a set $A\\subseteq\\{1,\\ldots,N\\}$",
+      "id": "en-domain-and-attained-maximum",
+      "lean_fragment": "def Erdos302.IsMaxNoTripleCard (N m : ℕ) : Prop :=\n  IsGreatest\n    {k | ∃ A ⊆ Finset.Icc 1 N, Erdos302.NoUnitFractionTriple A ∧ A.card = k} m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $N$，令 $f(N)$ 为子集 $A\\subseteq\\{1,\\ldots,N\\}$ 的最大基数",
+      "id": "zh-domain-and-attained-maximum",
+      "lean_fragment": "def Erdos302.IsMaxNoTripleCard (N m : ℕ) : Prop :=\n  IsGreatest\n    {k | ∃ A ⊆ Finset.Icc 1 N, Erdos302.NoUnitFractionTriple A ∧ A.card = k} m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with no pairwise distinct $a,b,c\\in A$ satisfying\n$$\n\\frac{1}{a}=\\frac{1}{b}+\\frac{1}{c}.\n$$",
+      "id": "en-distinct-rational-reciprocal-triple",
+      "lean_fragment": "def Erdos302.NoUnitFractionTriple (A : Finset ℕ) : Prop :=\n  ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ≠ b → a ≠ c → b ≠ c →\n    (1 : ℚ) / a ≠ (1 : ℚ) / b + (1 : ℚ) / c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "其中 $A$ 不含满足下式的两两互异元素 $a,b,c$。\n$$\n\\frac{1}{a}=\\frac{1}{b}+\\frac{1}{c}.\n$$",
+      "id": "zh-distinct-rational-reciprocal-triple",
+      "lean_fragment": "def Erdos302.NoUnitFractionTriple (A : Finset ℕ) : Prop :=\n  ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ≠ b → a ≠ c → b ≠ c →\n    (1 : ℚ) / a ≠ (1 : ℚ) / b + (1 : ℚ) / c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $f(N)=(\\tfrac12+o(1))N$ as $N\\to\\infty$? Equivalently, does $f(N)/N$ tend to $\\tfrac12$?",
+      "id": "en-affirmative-half-density-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ f : ℕ → ℕ, (∀ N, Erdos302.IsMaxNoTripleCard N (f N)) →\n    Tendsto (fun N : ℕ => (f N : ℝ) / N) atTop (𝓝 ((1 : ℝ) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "当 $N\\to\\infty$ 时，是否有 $f(N)=(\\tfrac12+o(1))N$？等价地，$f(N)/N$ 是否趋于 $\\tfrac12$？",
+      "id": "zh-affirmative-half-density-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ f : ℕ → ℕ, (∀ N, Erdos302.IsMaxNoTripleCard N (f N)) →\n    Tendsto (fun N : ℕ => (f N : ℝ) / N) atTop (𝓝 ((1 : ℝ) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equation is taken in $\\mathbb{Q}$. The three denominators are pairwise distinct elements of the same set, and the limit is taken along positive integers.",
+      "id": "en-assumptions-and-dependencies",
+      "lean_fragment": "  ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ≠ b → a ≠ c → b ≠ c →\n    (1 : ℚ) / a ≠ (1 : ℚ) / b + (1 : ℚ) / c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "等式在 $\\mathbb{Q}$ 中理解。三个分母来自同一集合并且两两互异，极限沿正整数取。",
+      "id": "zh-assumptions-and-dependencies",
+      "lean_fragment": "  ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ≠ b → a ≠ c → b ≠ c →\n    (1 : ℚ) / a ≠ (1 : ℚ) / b + (1 : ℚ) / c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-acaeab662fce0e98ad0569b7136a34a6de5d78aa",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the attainable maximum and the affirmative limit claim. Cambie’s construction gives admissible sets of asymptotic density five eighths and thereby refutes that claim. The general extremal estimate remains open.",
+      "credit": "Paul Erdős and Ronald L. Graham recorded the historical density question in 1980. Thomas F. Bloom’s Erdős Problems index states the precise half-density question. The same index credits Stijn Cambie with the construction that answers it in the negative.",
+      "motivation": "How dense can a subset of the first N positive integers be if it avoids a unit-fraction equation in three distinct denominators? The half-density question asks whether the maximum density tends to one half.",
+      "statement": "For each positive integer $N$, let $f(N)$ be the maximum cardinality of a set $A\\subseteq\\{1,\\ldots,N\\}$ with no pairwise distinct $a,b,c\\in A$ satisfying\n$$\n\\frac{1}{a}=\\frac{1}{b}+\\frac{1}{c}.\n$$\nIs $f(N)=(\\tfrac12+o(1))N$ as $N\\to\\infty$? Equivalently, does $f(N)/N$ tend to $\\tfrac12$?",
+      "title": "Erdős Problem 302 on the half-density limit for sets avoiding unit-fraction triples"
+    },
+    "zh": {
+      "contribution": "Lean 目标刻画可达到的最大基数及半密度的肯定命题。坎比构造的可行集合渐近密度为八分之五，由此否证该命题。一般极值估计仍是开放问题。",
+      "credit": "保罗·埃尔德什与罗纳德·L. 格雷厄姆于 1980 年记载了历史密度提问。托马斯·F. 布卢姆编纂的 Erdős Problems 索引写出了精确的半密度子问，同一索引将给出否定答案的构造归功于斯泰因·坎比。",
+      "motivation": "从前 N 个正整数中选数，要求任意三个互异的分母都不构成指定的单位分数等式。半密度子问考察这类集合的最大密度是否趋于二分之一。",
+      "statement": "对每个正整数 $N$，令 $f(N)$ 为子集 $A\\subseteq\\{1,\\ldots,N\\}$ 的最大基数，其中 $A$ 不含满足下式的两两互异元素 $a,b,c$。\n$$\n\\frac{1}{a}=\\frac{1}{b}+\\frac{1}{c}.\n$$\n当 $N\\to\\infty$ 时，是否有 $f(N)=(\\tfrac12+o(1))N$？等价地，$f(N)/N$ 是否趋于 $\\tfrac12$？",
+      "title": "埃尔德什问题 302 中无单位分数三元解集合的半密度问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-135457-F3E8-UnitFractionTripleFreeExtremalDensityIsHalf",
+  "review_scope": {
+    "boundary_cases": "N=0 的候选区间为空。N=1,2 时整个区间可行。自然数 atTop 忽略 N=0 的单点。",
+    "correspondence": {
+      "conclusion": "wishpool_target_prop 表述对任何满足最大值规格的 f，实数比值 f(N)/N 趋于二分之一。Cambie 构造给出否定答案。",
+      "correspondence": "中英冻结稿的区间、极值、互异条件、等式和极限逐条对应 Target.lean。自然数 atTop 的最终性使其等价于沿正整数的极限。",
+      "definitions": "以同一区间中的 Finset 为候选，排除互异分母的有理倒数等式，再以 IsGreatest 刻画可达到的最大基数。",
+      "hypotheses": "候选集合的分母来自自然数闭区间 1 至 N，限定为同一集合内的两两互异元素。极限对应正整数趋于无穷。",
+      "reviewer": "site-review-qdQu7Op97oXrS1QWiHEEJKPnDOvDnP-ydTaOpZl5V2U",
+      "scope": "审核覆盖 E302 的半密度真假子问及同一现代索引快照内的答复。E302 的一般极值估计仍是一个开放问题。",
+      "source_statement": "Bloom 索引 E302 固定 HTML 第 401 行定义互异分母禁式下的最大基数并提问半密度。第 421 行记录 Stijn Cambie 的构造和至少八分之五的渐近下界。"
+    },
+    "dependencies": "Lean 文件导入 Mathlib，使用 Finset、IsGreatest、Filter 和 Topology。定义改编署名对应固定 Formal Conjectures 版本。Cambie 的构造提供来源中的实际否证。",
+    "domains": "N、分母和基数用自然数，分母来自正整数区间。等式在有理数中解释，比值和极限在实数中解释。",
+    "nonvacuity": "有限区间的可行子集含空集且组成有限族，故 f(N) 唯一存在。N≥6 时 (2,3,6) 使全区间违反禁式。",
+    "preparer": "site-publication-acaeab662fce0e98ad0569b7136a34a6de5d78aa",
+    "reviewer": "site-review-qdQu7Op97oXrS1QWiHEEJKPnDOvDnP-ydTaOpZl5V2U",
+    "source_sha256": "d7dc985e1765d293f9b2f449dd6a7693eeda1476159b10043b28b31c5d24c741",
+    "target_digest": "13217719fe95f38967eb924e41087792224f290686d98094dd612e79a850d4b4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Erdős and Graham, Unit Fractions, printed page 37 (1980), first paragraph, historical density question. Bloom’s Erdős Problems index, problem 302, final question, supplies the precise half-density target and pairwise distinct denominators.",
+    "path": "README.md",
+    "prior_credit": "Stijn Cambie’s five-eighths construction answers the half-density question in the negative. Dmitry Khanukov uses Donald Della Pietra’s structured construction for problem 301 to prove an eventual lower bound strictly above five eighths. Wouter van Doorn gave an earlier upper bound. Khanukov’s later preliminary preprint improves the upper bound using K. Kitamura’s smooth-block recurrence and computer-checked finite certificates. The general extremal density remains open.",
+    "revision": "acaeab662fce0e98ad0569b7136a34a6de5d78aa",
+    "sha256": "d7dc985e1765d293f9b2f449dd6a7693eeda1476159b10043b28b31c5d24c741"
+  },
+  "source_digest": "d7dc985e1765d293f9b2f449dd6a7693eeda1476159b10043b28b31c5d24c741",
+  "sources": {
+    "README.md": {
+      "sha256": "d7dc985e1765d293f9b2f449dd6a7693eeda1476159b10043b28b31c5d24c741"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n\nThe definitions are adapted from FormalConjectures/ErdosProblems/302.lean\nat 9bc65daced6ad17f08f3fada894af359ce75c38b. The target states the affirmative\nclaim from the Erdős Problems index, whose negation is the conclusion of part ii.\n-/\n\nopen Filter\nopen scoped Topology\n\n/-- The set contains no solution with three pairwise distinct denominators. -/\ndef Erdos302.NoUnitFractionTriple (A : Finset ℕ) : Prop :=\n  ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ≠ b → a ≠ c → b ≠ c →\n    (1 : ℚ) / a ≠ (1 : ℚ) / b + (1 : ℚ) / c\n\n/-- The greatest achievable cardinality of a set without those solutions. -/\ndef Erdos302.IsMaxNoTripleCard (N m : ℕ) : Prop :=\n  IsGreatest\n    {k | ∃ A ⊆ Finset.Icc 1 N, Erdos302.NoUnitFractionTriple A ∧ A.card = k} m\n\n/-- Does the ratio of the extremal cardinality to the interval size tend to one half? -/\ndef wishpool_target_prop : Prop :=\n  ∀ f : ℕ → ℕ, (∀ N, Erdos302.IsMaxNoTripleCard N (f N)) →\n    Tendsto (fun N : ℕ => (f N : ℝ) / N) atTop (𝓝 ((1 : ℝ) / 2))\n",
+    "state": "preparing",
+    "target_digest": "13217719fe95f38967eb924e41087792224f290686d98094dd612e79a850d4b4"
+  },
+  "target_id": "proposition"
+}

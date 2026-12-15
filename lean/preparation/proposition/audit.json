@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N=0 的区间为空，最大基数为零。N=1 或 N=2 时三个互异元素无法同时选出，整个区间可行。",
+      "clause": "en-domain-and-attained-maximum",
+      "conclusion": "f(N) 刻画所有可行子集中的最大基数。",
+      "definitions": "Finset.Icc 1 N 对应两端都包含的区间。候选 k 由实际存在的可行 Finset A 的基数给出。IsGreatest 要求 m 可达到并且大于或等于所有候选值。",
+      "dependencies": "区间、基数和最大元素使用 Mathlib 的 Finset.Icc、Finset.card 和 IsGreatest。",
+      "hypotheses": "候选 A 是同一个区间的子集，且满足 Erdos302.NoUnitFractionTriple。",
+      "nonvacuity": "空集总可行，区间的子集有限，所以最大值存在且唯一。对每个 N 取这一值便得到满足前提的函数 f。",
+      "quantifiers": "目标的前提要求对每个自然数 N，f N 满足最大基数规格。冻结稿以每个正整数 N 表述。",
+      "scope_and_credit": "对应 Bloom 索引第 401 行 largest A 的定义。极值定义本身也适用于一般估计，冻结结论处理半密度子问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=0 的区间为空，最大基数为零。N=1 或 N=2 时三个互异元素无法同时选出，整个区间可行。",
+      "clause": "zh-domain-and-attained-maximum",
+      "conclusion": "f(N) 刻画所有可行子集中的最大基数。",
+      "definitions": "Finset.Icc 1 N 对应两端都包含的区间。候选 k 由实际存在的可行 Finset A 的基数给出。IsGreatest 要求 m 可达到并且大于或等于所有候选值。",
+      "dependencies": "区间、基数和最大元素使用 Mathlib 的 Finset.Icc、Finset.card 和 IsGreatest。",
+      "hypotheses": "候选 A 是同一个区间的子集，且满足 Erdos302.NoUnitFractionTriple。",
+      "nonvacuity": "空集总可行，区间的子集有限，所以最大值存在且唯一。对每个 N 取这一值便得到满足前提的函数 f。",
+      "quantifiers": "目标的前提要求对每个自然数 N，f N 满足最大基数规格。冻结稿以每个正整数 N 表述。",
+      "scope_and_credit": "对应 Bloom 索引第 401 行 largest A 的定义。极值定义本身也适用于一般估计，冻结结论处理半密度子问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "少于三个元素的集合自动可行。b=c 的情形由互异条件排除。",
+      "clause": "en-distinct-rational-reciprocal-triple",
+      "conclusion": "每个满足互异条件的三元组均不得使规定的有理等式成立。",
+      "definitions": "在 ℚ 中逐项取倒数并以 a 的倒数比较 b、c 倒数之和，三项正性来自区间成员关系。",
+      "dependencies": "Lean 用 ℚ 上的除法和加法。适配自固定 Formal Conjectures 文件的定义，署名见 Target.lean。",
+      "hypotheses": "a∈A、b∈A、c∈A，且 a≠b、a≠c、b≠c。最大值定义再要求 A⊆Finset.Icc 1 N。",
+      "nonvacuity": "N≥6 时全区间含互异的 (2,3,6)，确实满足此等式，故约束能排除一些候选集合。",
+      "quantifiers": "a、b、c 分别对同一 A 的所有元素量化，三个不等式限制到两两互异的情形。",
+      "scope_and_credit": "对应 Bloom 索引第 401 行的倒数等式和 distinct 条件。该条件也适用于第 421 行署名 Cambie 的八分之五构造。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "少于三个元素的集合自动可行。b=c 的情形由互异条件排除。",
+      "clause": "zh-distinct-rational-reciprocal-triple",
+      "conclusion": "每个满足互异条件的三元组均不得使规定的有理等式成立。",
+      "definitions": "在 ℚ 中逐项取倒数并以 a 的倒数比较 b、c 倒数之和，三项正性来自区间成员关系。",
+      "dependencies": "Lean 用 ℚ 上的除法和加法。适配自固定 Formal Conjectures 文件的定义，署名见 Target.lean。",
+      "hypotheses": "a∈A、b∈A、c∈A，且 a≠b、a≠c、b≠c。最大值定义再要求 A⊆Finset.Icc 1 N。",
+      "nonvacuity": "N≥6 时全区间含互异的 (2,3,6)，确实满足此等式，故约束能排除一些候选集合。",
+      "quantifiers": "a、b、c 分别对同一 A 的所有元素量化，三个不等式限制到两两互异的情形。",
+      "scope_and_credit": "对应 Bloom 索引第 401 行的倒数等式和 distinct 条件。该条件也适用于第 421 行署名 Cambie 的八分之五构造。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=0 的实数除法取零。自然数 atTop 只依赖最终范围，这一个点不影响极限。",
+      "clause": "en-affirmative-half-density-limit",
+      "conclusion": "对正 N 除以 N 得到比例形式，小 o 条件等价于比例趋于二分之一。Lean 冻结了这个肯定命题。",
+      "definitions": "Tendsto 的函数为将 f N 强制转换成 ℝ 后除以 N，滤子为自然数 atTop，目标为实数二分之一的邻域。",
+      "dependencies": "极限使用 Mathlib 的 Filter、Topology 和实数。Cambie 的下界是来源证据，冻结声明仅含最大基数规格作为前提。",
+      "hypotheses": "前提为 ∀ N, Erdos302.IsMaxNoTripleCard N (f N)。",
+      "nonvacuity": "从每个有限区间的可行子集可得到唯一最大基数。取相应的 f 即可应用 Cambie 的统一正间隙反驳该极限。",
+      "quantifiers": "对每个自然数值函数 f，若对所有 N 都满足最大基数规格，则断言该函数的基数比例收敛。",
+      "scope_and_credit": "对应同版索引第 401 行半密度子问与第 421 行 Stijn Cambie 的否证。一般极值估计仍有独立范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=0 的实数除法取零。自然数 atTop 只依赖最终范围，这一个点不影响极限。",
+      "clause": "zh-affirmative-half-density-limit",
+      "conclusion": "对正 N 除以 N 得到比例形式，小 o 条件等价于比例趋于二分之一。Lean 冻结了这个肯定命题。",
+      "definitions": "Tendsto 的函数为将 f N 强制转换成 ℝ 后除以 N，滤子为自然数 atTop，目标为实数二分之一的邻域。",
+      "dependencies": "极限使用 Mathlib 的 Filter、Topology 和实数。Cambie 的下界是来源证据，冻结声明仅含最大基数规格作为前提。",
+      "hypotheses": "前提为 ∀ N, Erdos302.IsMaxNoTripleCard N (f N)。",
+      "nonvacuity": "从每个有限区间的可行子集可得到唯一最大基数。取相应的 f 即可应用 Cambie 的统一正间隙反驳该极限。",
+      "quantifiers": "对每个自然数值函数 f，若对所有 N 都满足最大基数规格，则断言该函数的基数比例收敛。",
+      "scope_and_credit": "对应同版索引第 401 行半密度子问与第 421 行 Stijn Cambie 的否证。一般极值估计仍有独立范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数 atTop 最终只含正整数，起始的 N=0 值不影响结论。",
+      "clause": "en-assumptions-and-dependencies",
+      "conclusion": "冻结目标维持题面的有理等式、分母约束和正整数极限。",
+      "definitions": "倒数等式使用有理数域，基数密度的极限使用实数域。",
+      "dependencies": "目标文件导入 Mathlib，区间约束和 atTop 分别由最大值和极限定义提供。",
+      "hypotheses": "a、b、c 在同一 A 且两两互异。由最大值定义，候选 A 的所有元素至少为 1。",
+      "nonvacuity": "空集使每个 N 的极值规格都有候选，且 (2,3,6) 展示了有理方程在该定义域中的实际解。",
+      "quantifiers": "互异条件适用于每个可行集合内的三个分母，极限沿趋于无穷的自然数索引。",
+      "scope_and_credit": "对应索引里的互异分母版本。1980 年书页保存历史密度提问，固定 Lean 文件保存定义改编署名。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数 atTop 最终只含正整数，起始的 N=0 值不影响结论。",
+      "clause": "zh-assumptions-and-dependencies",
+      "conclusion": "冻结目标维持题面的有理等式、分母约束和正整数极限。",
+      "definitions": "倒数等式使用有理数域，基数密度的极限使用实数域。",
+      "dependencies": "目标文件导入 Mathlib，区间约束和 atTop 分别由最大值和极限定义提供。",
+      "hypotheses": "a、b、c 在同一 A 且两两互异。由最大值定义，候选 A 的所有元素至少为 1。",
+      "nonvacuity": "空集使每个 N 的极值规格都有候选，且 (2,3,6) 展示了有理方程在该定义域中的实际解。",
+      "quantifiers": "互异条件适用于每个可行集合内的三个分母，极限沿趋于无穷的自然数索引。",
+      "scope_and_credit": "对应索引里的互异分母版本。1980 年书页保存历史密度提问，固定 Lean 文件保存定义改编署名。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4eda23c6ea8adf784f55cf19c12054f87bd2675f0f4092fdcd4d1d9351656345",
+  "repository": "lean4human/L4H-20261215-135457-F3E8-UnitFractionTripleFreeExtremalDensityIsHalf",
+  "reviewer_operation": "site-review-qdQu7Op97oXrS1QWiHEEJKPnDOvDnP-ydTaOpZl5V2U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "E302 固定 HTML 第 401 行明确给出三个不同分母和半密度真假问，第 421 行在同一快照记录 Cambie 的反例构造。取 A_N 为不超过 N/4 的正奇数与 [N/2,N] 内全体整数的并，两个部分各有 N/8+O(1) 和 N/2+O(1) 个元素。若 a 在上半区，则 1/a≤2/N，而互异的 b、c 均不超过 N，故 1/b+1/c>2/N。若 a 为不超过 N/4 的奇数，将等式改写为 bc=a(b+c)，模 2 迫使 b、c 均为偶数，故二者都在上半区。由于 b≠c，至少一个严格大于 N/2，所以 1/b+1/c<4/N≤1/a。两种情形均排除互异解。因此 liminf f(N)/N≥5/8，半密度命题被否证。1980 年原书印刷第 37 页以密度参数 c 记录历史提问。现代索引定位此次冻结的精确子问。第 4 版唯一主分类 proved-in-source 与 written-result 登记和 Cambie 的 prior-solution 引文一致。",
+  "source_digest": "d7dc985e1765d293f9b2f449dd6a7693eeda1476159b10043b28b31c5d24c741",
+  "target_id": "proposition"
+}
