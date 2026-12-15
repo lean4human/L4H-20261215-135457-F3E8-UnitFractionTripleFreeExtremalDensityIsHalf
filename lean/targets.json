@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-135457-F3E8-UnitFractionTripleFreeExtremalDensityIsHalf",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "13217719fe95f38967eb924e41087792224f290686d98094dd612e79a850d4b4",
+      "source": {
+        "revision": "26545ef72bdfe5727e2397f036659e1693297dc1",
+        "path": "README.md",
+        "sha256": "251f153d23f35be987546e124c9890e49381ec849cb4b9a9c71605a40ebdb5a3",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Erdős and Graham, Unit Fractions, printed page 37 (1980), first paragraph, historical density question. Bloom’s Erdős Problems index, problem 302, final question, supplies the precise half-density target and pairwise distinct denominators.",
+        "prior_credit": "Stijn Cambie’s five-eighths construction answers the half-density question in the negative. Dmitry Khanukov uses Donald Della Pietra’s structured construction for problem 301 to prove an eventual lower bound strictly above five eighths. Wouter van Doorn gave an earlier upper bound. Khanukov’s later preliminary preprint improves the upper bound using K. Kitamura’s smooth-block recurrence and computer-checked finite certificates. The general extremal density remains open."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $N$, let $f(N)$ be the maximum cardinality of a set $A\\subseteq\\{1,\\ldots,N\\}$ with no pairwise distinct $a,b,c\\in A$ satisfying\n$$\n\\frac{1}{a}=\\frac{1}{b}+\\frac{1}{c}.\n$$\nIs $f(N)=(\\tfrac12+o(1))N$ as $N\\to\\infty$? Equivalently, does $f(N)/N$ tend to $\\tfrac12$?",
+          "title": "Erdős Problem 302 on the half-density limit for sets avoiding unit-fraction triples",
+          "value": "The target asks for a specific limit of the maximum cardinality over all admissible sets. A family of admissible sets whose densities eventually stay above one half by a fixed amount suffices for a disproof."
+        },
+        "zh": {
+          "statement": "对每个正整数 $N$，令 $f(N)$ 为子集 $A\\subseteq\\{1,\\ldots,N\\}$ 的最大基数，其中 $A$ 不含满足下式的两两互异元素 $a,b,c$。\n$$\n\\frac{1}{a}=\\frac{1}{b}+\\frac{1}{c}.\n$$\n当 $N\\to\\infty$ 时，是否有 $f(N)=(\\tfrac12+o(1))N$？等价地，$f(N)/N$ 是否趋于 $\\tfrac12$？",
+          "title": "埃尔德什问题 302 中无单位分数三元解集合的半密度问题",
+          "value": "该命题要求全部可行集合的最大基数满足一个具体的极限。若能构造一族可行集合，使其密度最终比二分之一大一个固定常数，即可否证。"
+        }
+      }
+    }
+  }
 }
